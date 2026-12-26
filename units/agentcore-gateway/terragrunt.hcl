@@ -8,6 +8,6 @@ terraform {
 }
 
 inputs = {
-  name        = "shopsmart-gateway"
-  description = "Exposes the ShopSmart backend API to Aria as MCP tools"
+  name        = values.name
+  description = try(values.description, {}) 
 }
