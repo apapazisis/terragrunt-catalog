@@ -14,6 +14,6 @@ output "role_arn" {
   value = aws_iam_role.this.arn
 }
 
-output "api_gateway_target_ids" {
-  value = { for name, target in aws_bedrockagentcore_gateway_target.api_gateway : name => target.target_id }
+output "target_ids" {
+  value = { for name, target in aws_bedrockagentcore_gateway_target.this : name => target.target_id }
 }

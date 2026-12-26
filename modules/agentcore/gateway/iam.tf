@@ -4,7 +4,7 @@ resource "aws_iam_role" "this" {
 }
 
 resource "aws_iam_role_policy" "api_invoke" {
-  count = length(var.api_gateway_targets) > 0 ? 1 : 0
+  count = length(local.api_gateway_targets) > 0 ? 1 : 0
 
   name   = "ApiGatewayInvoke"
   role   = aws_iam_role.this.id

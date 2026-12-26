@@ -40,20 +40,32 @@ variable "jwt_authorizer" {
   }
 }
 
-variable "api_gateway_targets" {
+variable "targets" {
   description = <<-EOT
-    API Gateway REST APIs exposed as MCP tools, keyed by target name.
+    What the gateway exposes as MCP tools, keyed by target name. Each target sets
+    exactly one target type; api_gateway is the only one supported for now.
     Each entry in tools is keyed by the tool name the agent sees.
   EOT
   type = map(object({
     description = optional(string)
-    rest_api_id = string
-    stage       = string
-    tools = map(object({
-      path        = string
-      method      = string
-      description = string
+
+    api_gateway = optional(object({
+      rest_api_id = string
+      stage       = string
+      tools = map(object({
+        path        = string
+        method      = string
+        description = optional(string)
+      }))
     }))
   }))
   default = {}
+
+  validation {
+    condition = alltrue([
+      for target in values(var.targets) :
+      length([for config in [target.api_gateway] : config if config != null]) == 1
+    ])
+    error_message = "Each target must set exactly one target type: api_gateway."
+  }
 }
