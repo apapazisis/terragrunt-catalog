@@ -8,7 +8,8 @@ terraform {
 }
 
 inputs = {
-  path_part      = values.path_part
-  http_method    = values.http_method
-  operation_name = values.operation_name
+  path_part          = values.path_part
+  http_method        = values.http_method
+  operation_name     = values.operation_name
+  request_parameters = try(values.request_parameters, {})
 }
