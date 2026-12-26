@@ -3,7 +3,7 @@ include "root" {
 }
 
 terraform {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/modules/dynamodb-table"
+  source = "../..//modules/dynamodb-table"
 }
 
 inputs = {

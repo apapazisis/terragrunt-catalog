@@ -3,7 +3,7 @@ include "root" {
 }
 
 terraform {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/modules/s3-bucket"
+  source = "../..//modules/s3-bucket"
 }
 
 inputs = {
