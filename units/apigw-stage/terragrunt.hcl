@@ -3,7 +3,8 @@ include "root" {
 }
 
 terraform {
-  source = "../..//modules/apigw-stage"
+  source                 = "../..//modules/apigw-stage"
+  update_source_with_cas = true
 }
 
 inputs = {

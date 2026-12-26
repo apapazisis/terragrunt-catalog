@@ -3,7 +3,8 @@ include "root" {
 }
 
 terraform {
-  source = "../..//modules/s3-bucket"
+  source                 = "../..//modules/s3-bucket"
+  update_source_with_cas = true
 }
 
 inputs = {

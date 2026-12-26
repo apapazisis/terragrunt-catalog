@@ -3,7 +3,8 @@ include "root" {
 }
 
 terraform {
-  source = "../..//modules/ecr-repository"
+  source                 = "../..//modules/ecr-repository"
+  update_source_with_cas = true
 }
 
 inputs = {

@@ -1,5 +1,10 @@
+include "root" {
+  path = find_in_parent_folders("root.hcl")
+}
+
 terraform {
-  source = "../..//modules/lambda"
+  source                 = "../..//modules/lambda"
+  update_source_with_cas = true
 }
 
 inputs = {
