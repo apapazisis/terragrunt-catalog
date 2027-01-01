@@ -1,4 +1,4 @@
-data "aws_iam_policy_document" "shopsmart_kb_trust" {
+data "aws_iam_policy_document" "this" {
   statement {
     actions = ["sts:AssumeRole"]
 
@@ -21,12 +21,12 @@ data "aws_iam_policy_document" "shopsmart_kb_trust" {
   }
 }
 
-resource "aws_iam_role" "shopsmart_kb" {
+resource "aws_iam_role" "this" {
   name               = "ShopSmartKnowledgeBaseRole"
-  assume_role_policy = data.aws_iam_policy_document.shopsmart_kb_trust.json
+  assume_role_policy = data.aws_iam_policy_document.this.json
 }
 
-data "aws_iam_policy_document" "shopsmart_kb" {
+data "aws_iam_policy_document" "this" {
   statement {
     actions   = ["s3:ListBucket"]
     resources = ["arn:aws:s3:::shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}"]
@@ -38,8 +38,8 @@ data "aws_iam_policy_document" "shopsmart_kb" {
   }
 }
 
-resource "aws_iam_role_policy" "shopsmart_kb" {
+resource "aws_iam_role_policy" "this" {
   name   = "ShopSmartKnowledgeBaseS3Read"
-  role   = aws_iam_role.shopsmart_kb.id
-  policy = data.aws_iam_policy_document.shopsmart_kb.json
+  role   = aws_iam_role.this.id
+  policy = data.aws_iam_policy_document.this.json
 }
