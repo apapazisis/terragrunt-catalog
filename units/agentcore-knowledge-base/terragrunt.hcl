@@ -8,6 +8,8 @@ terraform {
 }
 
 inputs = {
-  bucket_name       = values.bucket_name
-  policy_statements = try(values.policy_statements, [])
+  bucket_name                  = try(values.bucket_name, null)
+  policy_statements            = try(values.policy_statements, [])
+  knowledge_base_configuration = try(values.knowledge_base_configuration, null)
+  storage_configuration        = try(values.storage_configuration, null)
 }
