@@ -8,6 +8,8 @@ terraform {
 }
 
 inputs = {
+  name_knowledge_base          = values.name_knowledge_base
+  name_data_source             = try(values.name_data_source, null)
   bucket_name                  = try(values.bucket_name, null)
   policy_statements            = try(values.policy_statements, [])
   knowledge_base_configuration = try(values.knowledge_base_configuration, null)
