@@ -1,6 +1,6 @@
-resource "aws_bedrockagent_knowledge_base" "shopsmart" {
-  name     = "shopsmart-kb"
-  role_arn = aws_iam_role.shopsmart_kb.arn
+resource "aws_bedrockagent_knowledge_base" "this" {
+  name     = var.name_knowledge_base
+  role_arn = aws_iam_role.this.arn
 
   knowledge_base_configuration {
     type = "MANAGED"
@@ -10,12 +10,12 @@ resource "aws_bedrockagent_knowledge_base" "shopsmart" {
     }
   }
 
-  depends_on = [aws_iam_role_policy.shopsmart_kb]
+  depends_on = [aws_iam_role_policy.this]
 }
 
-resource "aws_bedrockagent_data_source" "shopsmart_docs" {
-  name              = "shopsmart-docs"
-  knowledge_base_id = aws_bedrockagent_knowledge_base.shopsmart.id
+resource "aws_bedrockagent_data_source" "this" {
+  name              = var.name_data_source
+  knowledge_base_id = aws_bedrockagent_knowledge_base.this.id
 
   data_source_configuration {
     type = "MANAGED_KNOWLEDGE_BASE_CONNECTOR"
