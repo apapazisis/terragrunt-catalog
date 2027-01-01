@@ -1,4 +1,4 @@
-data "aws_iam_policy_document" "this" {
+data "aws_iam_policy_document" "assume_role" {
   statement {
     actions = ["sts:AssumeRole"]
 
@@ -22,24 +22,29 @@ data "aws_iam_policy_document" "this" {
 }
 
 resource "aws_iam_role" "this" {
-  name               = "ShopSmartKnowledgeBaseRole"
-  assume_role_policy = data.aws_iam_policy_document.this.json
+  name               = "${var.name_knowledge_base}Role"
+  assume_role_policy = data.aws_iam_policy_document.assume_role.json
 }
 
-data "aws_iam_policy_document" "this" {
-  statement {
-    actions   = ["s3:ListBucket"]
-    resources = ["arn:aws:s3:::shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}"]
-  }
+data "aws_iam_policy_document" "permissions" {
+  count = length(var.policy_statements) > 0 ? 1 : 0
 
-  statement {
-    actions   = ["s3:GetObject"]
-    resources = ["arn:aws:s3:::shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}/*"]
+  dynamic "statement" {
+    for_each = var.policy_statements
+
+    content {
+      sid       = statement.value.sid
+      effect    = statement.value.effect
+      actions   = statement.value.actions
+      resources = statement.value.resources
+    }
   }
 }
 
 resource "aws_iam_role_policy" "this" {
-  name   = "ShopSmartKnowledgeBaseS3Read"
+  count = length(var.policy_statements) > 0 ? 1 : 0
+
+  name   = "${var.name_knowledge_base}Policy"
   role   = aws_iam_role.this.id
-  policy = data.aws_iam_policy_document.this.json
+  policy = data.aws_iam_policy_document.permissions[0].json
 }

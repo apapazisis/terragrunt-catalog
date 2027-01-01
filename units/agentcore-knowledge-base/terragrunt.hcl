@@ -8,5 +8,6 @@ terraform {
 }
 
 inputs = {
-  bucket_name = var.bucket_name
+  bucket_name       = values.bucket_name
+  policy_statements = try(values.policy_statements, [])
 }
