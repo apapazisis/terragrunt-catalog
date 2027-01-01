@@ -18,3 +18,15 @@ terraform {
 #     ]
 #   }
 # }
+
+# inputs = {
+#   ecr_repository_url  = dependency.ecr.outputs.ecr_repository_url
+#   ecr_repository_name = dependency.ecr.outputs.ecr_repository_name
+
+#   managed_policy_arns = [
+#     "arn:aws:iam::aws:policy/AmazonBedrockFullAccess",
+#     "arn:aws:iam::aws:policy/BedrockAgentCoreFullAccess",
+#     "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
+#     "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+#   ]
+# }
