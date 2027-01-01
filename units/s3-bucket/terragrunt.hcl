@@ -9,7 +9,7 @@ terraform {
 
 inputs = {
   name               = values.name
-  force_destroy      = values.force_destroy
-  kms_key_arn        = values.kms_key_arn
-  versioning_enabled = values.versioning_enabled
+  force_destroy      = try(values.force_destroy, false)
+  kms_key_arn        = try(values.kms_key_arn, null)
+  versioning_enabled = try(values.versioning_enabled, false)
 }
