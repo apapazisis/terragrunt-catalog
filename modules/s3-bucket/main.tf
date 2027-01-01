@@ -1,6 +1,7 @@
 resource "aws_s3_bucket" "this" {
-  bucket        = var.name
-  force_destroy = var.force_destroy
+  bucket           = local.bucket_name
+  bucket_namespace = var.account_regional_namespace ? "account-regional" : "global"
+  force_destroy    = var.force_destroy
 }
 
 resource "aws_s3_bucket_public_access_block" "this" {

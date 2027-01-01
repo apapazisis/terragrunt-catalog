@@ -8,8 +8,9 @@ terraform {
 }
 
 inputs = {
-  name               = values.name
-  force_destroy      = try(values.force_destroy, false)
-  kms_key_arn        = try(values.kms_key_arn, null)
-  versioning_enabled = try(values.versioning_enabled, false)
+  name                       = values.name
+  account_regional_namespace = try(values.account_regional_namespace, false)
+  force_destroy              = try(values.force_destroy, false)
+  kms_key_arn                = try(values.kms_key_arn, null)
+  versioning_enabled         = try(values.versioning_enabled, false)
 }

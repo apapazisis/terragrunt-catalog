@@ -1,5 +1,12 @@
 variable "name" {
-  type = string
+  description = "Bucket name, or the bucket name prefix when account_regional_namespace is true."
+  type        = string
+}
+
+variable "account_regional_namespace" {
+  description = "Create the bucket in the account regional namespace, named <name>-<account_id>-<region>-an."
+  type        = bool
+  default     = false
 }
 
 variable "force_destroy" {
