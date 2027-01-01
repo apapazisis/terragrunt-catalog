@@ -8,6 +8,8 @@ terraform {
 }
 
 inputs = {
-  name          = values.name
-  force_destroy = values.force_destroy
+  name               = values.name
+  force_destroy      = values.force_destroy
+  kms_key_arn        = values.kms_key_arn
+  versioning_enabled = values.versioning_enabled
 }
